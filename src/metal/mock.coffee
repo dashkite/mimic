@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export mock = Generic.make
+mock = Generic.make
   name: "Mimic.mock"
   default: ( target, pattern, handler ) ->
     throw new Error "mock: expected Page, RegExp, and Function,
@@ -15,3 +15,5 @@ mock.define [ isPage, RegExp, Function ], ( page, pattern, handler ) ->
     else
       request.continue()
   await page.setRequestInterception true
+
+export { mock }

@@ -7,7 +7,7 @@ import * as K from "@dashkite/katana"
 import Mimic from "@dashkite/mimic"
 
 export default ( start ) ->
-  
+
   preamble = pipe [
     start
     Mimic.context
@@ -58,7 +58,7 @@ export default ( start ) ->
             contentType: "application/json"
             body: JSON.stringify greeting: "Hello from Mock"
         Mimic.evaluate ->
-          response = await fetch 'mocked.json'
+          response = await fetch "mocked.json"
           data = await response.json()
           document.body.textContent = data.greeting
       ]
@@ -79,7 +79,7 @@ export default ( start ) ->
         </script>
       """
       Mimic.clock.tick 5000
-      Mimic.waitFor -> document.getElementById('out').textContent == 'Timed Out'
+      Mimic.waitFor -> document.getElementById("out").textContent == "Timed Out"
       ([ browser, context ]) -> context.close()
     ]
 
@@ -119,9 +119,9 @@ export default ( start ) ->
             Mimic.screenshot.pdf path: pdf
             K.peek ->
               assert FS.existsSync image
-              assert (FS.statSync image).size > 0
+              assert ( FS.statSync image ).size > 0
               assert FS.existsSync pdf
-              assert (FS.statSync pdf).size > 0
+              assert ( FS.statSync pdf ).size > 0
               FS.unlinkSync image
               FS.unlinkSync pdf
               FS.rmdirSync tmp

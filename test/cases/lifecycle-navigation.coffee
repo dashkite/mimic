@@ -28,7 +28,7 @@ export default ( start ) ->
       Mimic.goto "data:text/html,<h1>Mimic Test</h1>"
       Mimic.select "h1"
       Mimic.text
-      K.peek ( texts ) -> assert.equal texts[0], "Mimic Test"
+      K.peek ( texts ) -> assert.equal texts[ 0 ], "Mimic Test"
       ([ browser, context ]) -> context.close()
     ]
 

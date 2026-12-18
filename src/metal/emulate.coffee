@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export emulate = Generic.make
+emulate = Generic.make
   name: "Mimic.emulate"
   default: ( target, device ) ->
     throw new Error "emulate: expected Page and either String or Object,
@@ -12,3 +12,5 @@ emulate.define [ isPage, String ], ( page, userAgent ) ->
 
 emulate.define [ isPage, Object ], ( page, device ) ->
   page.emulate device
+
+export { emulate }

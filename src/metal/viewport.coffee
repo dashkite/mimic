@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export viewport = Generic.make
+viewport = Generic.make
   name: "Mimic.viewport"
   default: ( target ) ->
     throw new Error "viewport: expected Page,
@@ -11,3 +11,5 @@ viewport.define [ isPage, Object ], ( page, options ) ->
 
 viewport.define [ Array, Object ], ( items, options ) ->
   Promise.all ( items.map ( item ) -> viewport item, options )
+
+export { viewport }

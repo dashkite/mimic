@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export dialog =
+dialog =
   accept: Generic.make
     name: "Mimic.dialog.accept"
     default: ( target ) ->
@@ -17,3 +17,5 @@ dialog.accept.define [ isPage ], ( page ) ->
 
 dialog.dismiss.define [ isPage ], ( page ) ->
   page.on "dialog", ( dialog ) -> dialog.dismiss()
+
+export { dialog }

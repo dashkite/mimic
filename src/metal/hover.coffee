@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
-export hover = Generic.make
+hover = Generic.make
   name: "Mimic.hover"
   default: ( target ) ->
     throw new Error "hover: expected ElementHandle,
@@ -11,3 +11,5 @@ hover.define [ ElementHandle ], ( element ) ->
 
 hover.define [ Array ], ( elements ) ->
   Promise.all ( elements.map ( element ) -> hover element )
+
+export { hover }

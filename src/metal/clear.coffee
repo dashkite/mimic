@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
-export clear = Generic.make
+clear = Generic.make
   name: "Mimic.clear"
   default: ( target ) ->
     throw new Error "clear: expected ElementHandle,
@@ -11,3 +11,5 @@ clear.define [ ElementHandle ], ( element ) ->
 
 clear.define [ Array ], ( elements ) ->
   Promise.all ( elements.map ( element ) -> clear element )
+
+export { clear }

@@ -7,7 +7,7 @@ import * as K from "@dashkite/katana"
 import Mimic from "@dashkite/mimic"
 
 export default ( start ) ->
-  
+
   preamble = pipe [
     start
     Mimic.context
@@ -165,10 +165,10 @@ export default ( start ) ->
     test "upload", pipe [
       preamble
       tee pipe [
-        Mimic.evaluate -> 
-          input = document.createElement 'input'
-          input.type = 'file'
-          input.id = 'file-input'
+        Mimic.evaluate ->
+          input = document.createElement "input"
+          input.type = "file"
+          input.id = "file-input"
           document.body.appendChild input
       ]
       tee pipe [
@@ -180,9 +180,9 @@ export default ( start ) ->
           FS.writeFileSync path, "Upload Test Content"
           path
       ]
-      Mimic.evaluate -> 
-        document.getElementById('file-input').files[0].name
-      K.peek ( name ) -> 
+      Mimic.evaluate ->
+        document.getElementById("file-input").files[ 0 ].name
+      K.peek ( name ) ->
         assert.equal name, "test-upload.txt"
         tmp = Path.join process.cwd(), "test/tmp/upload"
         path = Path.join tmp, "test-upload.txt"

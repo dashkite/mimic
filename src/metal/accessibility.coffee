@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export accessibility = Generic.make
+accessibility = Generic.make
   name: "Mimic.accessibility"
   default: ( target ) ->
     throw new Error "accessibility: expected Page,
@@ -11,3 +11,5 @@ accessibility.define [ isPage ], ( page ) ->
 
 accessibility.define [ Array ], ( items ) ->
   Promise.all ( items.map ( item ) -> accessibility item )
+
+export { accessibility }

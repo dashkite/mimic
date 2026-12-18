@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
-export blur = Generic.make
+blur = Generic.make
   name: "Mimic.blur"
   default: ( target ) ->
     throw new Error "blur: expected ElementHandle,
@@ -11,3 +11,5 @@ blur.define [ ElementHandle ], ( element ) ->
 
 blur.define [ Array ], ( elements ) ->
   Promise.all ( elements.map ( element ) -> blur element )
+
+export { blur }

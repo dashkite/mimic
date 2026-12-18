@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export scroll = Generic.make
+scroll = Generic.make
   name: "Mimic.scroll"
   default: ( target, position ) ->
     throw new Error "scroll: expected Page and String,
@@ -13,3 +13,5 @@ scroll.define [ isPage, String ], ( page, position ) ->
 
 scroll.define [ Array, String ], ( items, position ) ->
   Promise.all ( items.map ( item ) -> scroll item, position )
+
+export { scroll }

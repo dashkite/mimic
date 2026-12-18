@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
-export submit = Generic.make
+submit = Generic.make
   name: "Mimic.submit"
   default: ( target ) ->
     throw new Error "submit: expected ElementHandle,
@@ -11,7 +11,7 @@ submit.define [ ElementHandle ], ( element ) ->
     if node.requestSubmit
       node.requestSubmit()
     else
-      button = node.querySelector 'button[type="submit"], input[type="submit"]'
+      button = node.querySelector "button[type=\"submit\"], input[type=\"submit\"]"
       if button
         button.click()
       else
@@ -19,3 +19,5 @@ submit.define [ ElementHandle ], ( element ) ->
 
 submit.define [ Array ], ( elements ) ->
   Promise.all ( elements.map ( element ) -> submit element )
+
+export { submit }

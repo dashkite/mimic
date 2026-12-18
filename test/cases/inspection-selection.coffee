@@ -132,8 +132,8 @@ export default ( start ) ->
         Mimic.text
         K.peek ([ text ]) -> assert.equal text, "Late"
       ]
-      Mimic.waitFor -> 
-        document.getElementById('container').childElementCount == 1
+      Mimic.waitFor ->
+        document.getElementById("container").childElementCount == 1
       ([ browser, context ]) -> context.close()
     ]
 
@@ -145,7 +145,7 @@ export default ( start ) ->
       tee pipe [
         Mimic.accessibility
         K.peek ( snapshot ) ->
-          button = snapshot.children.find ( node ) -> 
+          button = snapshot.children.find ( node ) ->
             node.name == "Submit Form"
           assert button?
       ]

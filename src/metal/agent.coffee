@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export agent = Generic.make
+agent = Generic.make
   name: "Mimic.agent"
   default: ( target, agent ) ->
     throw new Error "agent: expected Page and String,
@@ -12,3 +12,5 @@ agent.define [ isPage, String ], ( page, agent ) ->
 
 agent.define [ Array, String ], ( items, value ) ->
   Promise.all ( items.map ( item ) -> agent item, value )
+
+export { agent }

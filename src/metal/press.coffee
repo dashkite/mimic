@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export press = Generic.make
+press = Generic.make
   name: "Mimic.press"
   default: ( target, key ) ->
     throw new Error "press: expected Page and String,
@@ -9,3 +9,5 @@ export press = Generic.make
 
 press.define [ isPage, String ], ( page, key ) ->
   page.keyboard.press key
+
+export { press }

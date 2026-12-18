@@ -1,7 +1,7 @@
 import Generic from "@dashkite/generic"
 import { BrowserContext } from "puppeteer"
 import { isPage } from "./predicates"
-export cookies =
+cookies =
   get: Generic.make
     name: "Mimic.cookies.get"
     default: ( target ) ->
@@ -16,8 +16,10 @@ export cookies =
 cookies.get.define [ isPage ], ( page ) -> page.cookies()
 cookies.get.define [ BrowserContext ], ( context ) -> context.cookies()
 
-cookies.set.define [ isPage, Array ], ( page, cookies ) -> 
+cookies.set.define [ isPage, Array ], ( page, cookies ) ->
   page.setCookie ...cookies
 
 cookies.set.define [ BrowserContext, Array ], ( context, cookies ) ->
   context.setCookie ...cookies
+
+export { cookies }

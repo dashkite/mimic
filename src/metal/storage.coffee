@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export storage =
+storage =
   clear: Generic.make
     name: "Mimic.storage.clear"
     default: ( target ) ->
@@ -14,3 +14,5 @@ storage.clear.define [ isPage ], ( page ) ->
 
 storage.clear.define [ Array ], ( items ) ->
   Promise.all ( items.map ( item ) -> storage.clear item )
+
+export { storage }

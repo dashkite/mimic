@@ -1,7 +1,7 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
 
-export shadow = Generic.make
+shadow = Generic.make
   name: "Mimic.shadow"
   default: ( target ) ->
     throw new Error "shadow: expected ElementHandle,
@@ -17,3 +17,5 @@ shadow.define [ ElementHandle ], ( element ) ->
 
 shadow.define [ Array ], ( elements ) ->
   Promise.all ( elements.map ( element ) -> shadow element )
+
+export { shadow }

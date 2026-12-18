@@ -1,7 +1,7 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
 
-export waitForShadow = Generic.make
+waitForShadow = Generic.make
   name: "Mimic.waitForShadow"
   default: ( target ) ->
     throw new Error "waitForShadow: expected ElementHandle,
@@ -9,8 +9,10 @@ export waitForShadow = Generic.make
 
 waitForShadow.define [ ElementHandle ], ( element ) ->
   page = element.frame.page()
-  await page.waitForFunction ( ( node ) -> node.shadowRoot? ), {}, element
+  await page.waitForFunction (( node ) -> node.shadowRoot? ), {}, element
   element
 
 waitForShadow.define [ Array ], ( elements ) ->
   Promise.all ( elements.map ( element ) -> waitForShadow element )
+
+export { waitForShadow }

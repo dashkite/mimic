@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
-export focus = Generic.make
+focus = Generic.make
   name: "Mimic.focus"
   default: ( target ) ->
     throw new Error "focus: expected ElementHandle,
@@ -11,3 +11,5 @@ focus.define [ ElementHandle ], ( element ) ->
 
 focus.define [ Array ], ( elements ) ->
   Promise.all ( elements.map ( element ) -> focus element )
+
+export { focus }

@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export wait = Generic.make
+wait = Generic.make
   name: "Mimic.wait"
   default: ( target ) ->
     throw new Error "wait: expected Page,
@@ -9,3 +9,5 @@ export wait = Generic.make
 wait.define [ isPage, Object ], ( page, options ) ->
   page.waitForNetworkIdle do ->
     Object.assign { idleTime: 500, timeout: 10000 }, options
+
+export { wait }

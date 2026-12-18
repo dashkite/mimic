@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export back = Generic.make
+back = Generic.make
   name: "Mimic.back"
   default: ( target ) ->
     throw new Error "back: expected Page,
@@ -8,3 +8,5 @@ export back = Generic.make
 
 back.define [ isPage ], ( page ) ->
   page.goBack waitUntil: "networkidle2"
+
+export { back }

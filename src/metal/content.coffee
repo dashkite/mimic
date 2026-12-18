@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export content = Generic.make
+content = Generic.make
   name: "Mimic.content"
   default: ( target ) ->
     throw new Error "content: expected Page,
@@ -11,3 +11,5 @@ content.define [ isPage ], ( page ) ->
 
 content.define [ Array ], ( items ) ->
   Promise.all ( items.map ( item ) -> content item )
+
+export { content }

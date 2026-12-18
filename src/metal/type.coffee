@@ -1,7 +1,7 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
 
-export type = Generic.make
+type = Generic.make
   name: "Mimic.type"
   default: ( target ) ->
     throw new Error "type: expected ElementHandle,
@@ -14,3 +14,5 @@ type.define [ ElementHandle, String ], ( element, text ) ->
 
 type.define [ Array, String ], ( elements, text ) ->
   Promise.all ( elements.map ( element ) -> type element, text )
+
+export { type }

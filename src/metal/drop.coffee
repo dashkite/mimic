@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
-export drop = Generic.make
+drop = Generic.make
   name: "Mimic.drop"
   default: ( target ) ->
     throw new Error "drop: expected ElementHandle,
@@ -15,3 +15,5 @@ drop.define [ ElementHandle ], ( element ) ->
 
 drop.define [ Array ], ( elements ) ->
   Promise.all ( elements.map ( element ) -> drop element )
+
+export { drop }

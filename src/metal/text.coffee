@@ -1,7 +1,7 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
 
-export text = Generic.make
+text = Generic.make
   name: "Mimic.text"
   default: ( target ) ->
     throw new Error "text: expected ElementHandle or array,
@@ -14,3 +14,5 @@ text.define [ Array ], ( elements ) ->
   results
 
 text.define [ ElementHandle ], ( element ) -> text [ element ]
+
+export { text }

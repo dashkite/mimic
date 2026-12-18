@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
-export upload = Generic.make
+upload = Generic.make
   name: "Mimic.upload"
   default: ( target ) ->
     throw new Error "upload: expected ElementHandle,
@@ -11,3 +11,5 @@ upload.define [ ElementHandle, Array ], ( element, paths ) ->
 
 upload.define [ Array, Array ], ( elements, paths ) ->
   Promise.all ( elements.map ( element ) -> upload element, paths )
+
+export { upload }

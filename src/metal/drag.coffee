@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
-export drag = Generic.make
+drag = Generic.make
   name: "Mimic.drag"
   default: ( target ) ->
     throw new Error "drag: expected ElementHandle,
@@ -15,3 +15,5 @@ drag.define [ ElementHandle ], ( element ) ->
 
 drag.define [ Array ], ( elements ) ->
   Promise.all ( elements.map ( element ) -> drag element )
+
+export { drag }

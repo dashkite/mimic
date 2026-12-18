@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export forward = Generic.make
+forward = Generic.make
   name: "Mimic.forward"
   default: ( target ) ->
     throw new Error "forward: expected Page,
@@ -8,3 +8,5 @@ export forward = Generic.make
 
 forward.define [ isPage ], ( page ) ->
   page.goForward waitUntil: "networkidle2"
+
+export { forward }

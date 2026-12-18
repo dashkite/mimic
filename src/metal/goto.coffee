@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export goto = Generic.make
+goto = Generic.make
   name: "Mimic.goto"
   default: ( target, url, options ) ->
     throw new Error "goto: expected Page and String,
@@ -9,3 +9,5 @@ export goto = Generic.make
 
 goto.define [ isPage, String, Object ], ( page, url, options ) ->
   page.goto url, options
+
+export { goto }

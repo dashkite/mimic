@@ -1,7 +1,7 @@
 import Generic from "@dashkite/generic"
 import { ElementHandle } from "puppeteer"
 import { isPage } from "./predicates"
-export screenshot =
+screenshot =
   image: Generic.make
     name: "Mimic.screenshot.image"
     default: ( target ) ->
@@ -21,3 +21,5 @@ screenshot.image.define [ ElementHandle, Object ], ( element, options ) ->
 
 screenshot.pdf.define [ isPage, Object ], ( page, options ) ->
   page.pdf options
+
+export { screenshot }

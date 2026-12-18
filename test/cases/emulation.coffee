@@ -18,7 +18,7 @@ export default ( start ) ->
       preamble
       Mimic.agent "agent/mac/webkit"
       Mimic.viewport "view/hd"
-      Mimic.evaluate -> 
+      Mimic.evaluate ->
         userAgent: navigator.userAgent
         width: window.innerWidth
         height: window.innerHeight

@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export clock =
+clock =
   tick: Generic.make
     name: "Mimic.clock.tick"
     default: ( target, ms ) ->
@@ -13,3 +13,5 @@ clock.tick.define [ isPage, Number ], ( page, ms ) ->
   client.send "Emulation.setVirtualTimePolicy",
     policy: "advance"
     budget: ms
+
+export { clock }

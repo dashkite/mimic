@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isPage } from "./predicates"
-export media = Generic.make
+media = Generic.make
   name: "Mimic.media"
   default: ( target, type ) ->
     throw new Error "media: expected Page and String,
@@ -19,3 +19,5 @@ media.define [ Array, String ], ( items, type ) ->
 
 media.define [ Array, String, Object ], ( items, type, features ) ->
   Promise.all ( items.map ( item ) -> media item, type, features )
+
+export { media }

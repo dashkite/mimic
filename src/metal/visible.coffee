@@ -1,5 +1,5 @@
 import Generic from "@dashkite/generic"
-export visible = Generic.make
+visible = Generic.make
   name: "Mimic.visible"
   default: ( target ) ->
     throw new Error "visible: expected array of ElementHandle,
@@ -11,3 +11,5 @@ visible.define [ Array ], ( elements ) ->
     if await element.isVisible()
       results.push element
   results
+
+export { visible }

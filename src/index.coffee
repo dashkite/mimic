@@ -7,7 +7,7 @@ import Agents from "./agents"
 
 # -- Helpers --
 
-resolve = ( shorthand ) -> Agents[shorthand] ? shorthand
+resolve = ( shorthand ) -> Agents[ shorthand ] ? shorthand
 
 format = ( text ) ->
   match = text.match /^%c(.*?)\s+color:\s*([^;]+);?\s*$/
@@ -21,17 +21,19 @@ format = ( text ) ->
         return chalk.keyword(color)(content)
       catch
         return content
-  return text
+  text
 
 # -- Public API --
 
 Mimic =
 
-  # Context Management
-  #
-  # Katana Protocol:
-  # - Combinators that transform context use K.push
-  # - Combinators that interact with context use K.peek
+  ###
+  Context Management
+
+  Katana Protocol:
+  - Combinators that transform context use K.push
+  - Combinators that interact with context use K.peek
+  ###
 
   browser: _.browser
   close: K.peek ( target ) -> _.close target
@@ -69,7 +71,7 @@ Mimic =
   emulate: ( device ) ->
     K.peek ( page ) -> _.emulate page, ( resolve device )
   media: ( type, features ) ->
-    K.peek ( page ) -> 
+    K.peek ( page ) ->
       if features?
         _.media page, type, features
       else
@@ -84,16 +86,16 @@ Mimic =
   reload: K.peek ( page ) -> _.reload page
   back: K.peek ( page ) -> _.back page
   forward: K.peek ( page ) -> _.forward page
-  goto: ( url, options = {} ) -> 
+  goto: ( url, options = {}) ->
     options.waitUntil ?= "networkidle2"
     K.peek ( page ) -> _.goto page, url, options
 
   # Synchronization (Peek)
-  wait: ( options = {} ) -> K.peek ( target ) -> _.wait target, options
+  wait: ( options = {}) -> K.peek ( target ) -> _.wait target, options
 
   sleep: ( ms ) -> K.peek -> Time.sleep ms
 
-  waitFor: ( condition, options = {} ) -> 
+  waitFor: ( condition, options = {}) ->
     K.peek ( target ) -> _.waitFor target, condition, options
 
   waitForShadow: K.push ( target ) -> _.waitForShadow target
@@ -101,7 +103,7 @@ Mimic =
   # Selection & Refinement (Push)
   select: ( selector ) -> K.push ( target ) -> _.select target, selector
   shadow: K.push ( target ) -> _.shadow target
-  
+
   # Interaction (Peek)
   type: ( text ) -> K.peek ( target ) -> _.type target, text
   click: K.peek ( target ) -> _.click target
@@ -121,15 +123,15 @@ Mimic =
   accessibility: K.push ( page ) -> _.accessibility page
   content: K.push ( page ) -> _.content page
   text: K.push ( elements ) -> _.text elements
-  
+
   # Data Extraction (Push)
   attribute: ( name ) -> K.push ( target ) -> _.attribute target, name
   evaluate: ( f ) -> K.push ( target ) -> _.evaluate target, f
 
   # Screenshot (Peek)
   screenshot:
-    image: ( options = {} ) -> K.peek ( target ) -> _.screenshot.image target, options
-    pdf: ( options = {} ) -> K.peek ( page ) -> _.screenshot.pdf page, options
+    image: ( options = {}) -> K.peek ( target ) -> _.screenshot.image target, options
+    pdf: ( options = {}) -> K.peek ( page ) -> _.screenshot.pdf page, options
 
   # Reporting
   report:
@@ -161,7 +163,7 @@ Mimic =
     error: ( debug = false ) ->
       ( error ) ->
         prompt = chalk.bgRed.white(" browser ")
-        message = if debug then (error.stack ? error.message) else error.message
+        message = if debug then ( error.stack ? error.message ) else error.message
         console.error "#{prompt} #{chalk.red "error: #{message}"}"
 
 export default Mimic

@@ -1,6 +1,6 @@
 import Generic from "@dashkite/generic"
 import { isTarget } from "./predicates"
-export waitFor = Generic.make
+waitFor = Generic.make
   name: "Mimic.waitFor"
   default: ( target ) ->
     throw new Error "waitFor: expected Page or Handle,
@@ -20,3 +20,5 @@ waitFor.define [ Array, String, Object ], ( items, selector, options ) ->
 
 waitFor.define [ Array, Function, Object ], ( items, condition, options ) ->
   Promise.all ( items.map ( item ) -> waitFor item, condition, options )
+
+export { waitFor }

@@ -5,7 +5,7 @@ export click = Generic.make
     throw new Error "click: expected ElementHandle,
       but received [ #{ target?.constructor?.name ? typeof target } ]."
 
-click.define [ require("puppeteer").ElementHandle ], ( element ) -> 
+click.define [ require("puppeteer").ElementHandle ], ( element ) ->
   element.click()
 
 click.define [ Array ], ( elements ) ->
