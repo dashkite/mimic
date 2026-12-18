@@ -5,3 +5,5 @@ build
 
 pnpm-lock.yaml
 tmp/
+.dust-bunny/
+.agents/teamwork/
