@@ -100,3 +100,37 @@ await do pipe [
 3.  Select the form element.
 4.  Use `submit` to trigger the submission.
 5.  Use `wait()` to ensure the next page or state is reached.
+
+---
+
+## Recording a Headless Screencast
+
+### Task
+Capture an animated `.mp4`, `.webm`, or `.gif` screencast of an automated browser flow.
+
+### Mimic Approach
+Wrap the recorded pipeline steps inside `Mimic.screencast.record` (or bracket them explicitly with `Mimic.screencast.start` and `Mimic.screencast.stop`).
+
+### Example
+```coffeescript
+import { pipe } from "@dashkite/joy/function"
+import Mimic from "@dashkite/mimic"
+
+await do pipe [
+  Mimic.browser
+  Mimic.context
+  Mimic.page
+  Mimic.viewport width: 1280, height: 720
+  Mimic.goto "https://example.com"
+  Mimic.screencast.record { path: "walkthrough.mp4" }, pipe [
+    Mimic.select "a"
+    Mimic.click
+    Mimic.wait()
+  ]
+]
+```
+
+### Algorithm
+1.  Launch the browser, create a page, and set the desired `viewport`.
+2.  Navigate to the starting page.
+3.  Pass `{ path }` (inferring `.webm`, `.mp4`, or `.gif` from the file extension) and a nested `pipe` combinator to `Mimic.screencast.record`, which guarantees recording cleanup in `finally`.

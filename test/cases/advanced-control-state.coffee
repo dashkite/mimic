@@ -1,4 +1,5 @@
 import FS from "fs"
+import FSP from "fs/promises"
 import Path from "path"
 import assert from "@dashkite/assert"
 import { test } from "@dashkite/amen"
@@ -128,6 +129,66 @@ export default ( start ) ->
           ]
       ]
       ([ browser, context ]) -> context.close()
+    ]
+
+    test "screencasts", pipe [
+      start
+      Mimic.context
+      Mimic.page
+      Mimic.viewport width: 640, height: 360
+      Mimic.goto """data:text/html,
+        <h1 id="heading">Screencast Frame 1</h1>
+      """
+      tee do ->
+        tmp = Path.join process.cwd(), "test/tmp/screencasts"
+        webm = Path.join tmp, "clip.webm"
+        mp4 = Path.join tmp, "clip.mp4"
+        gif = Path.join tmp, "clip.gif"
+        pipe [
+          K.peek ( page ) ->
+            await FSP.mkdir tmp, recursive: true
+            await assert.rejects -> Mimic.screencast.stop [ page ]
+            await assert.rejects ->
+              ( Mimic.screencast.start format: "avi" ) [ page ]
+            assert.throws -> Mimic.screencast.record { path: webm }, "bad"
+          Mimic.screencast.start path: webm
+          K.peek ( page ) ->
+            await assert.rejects ->
+              ( Mimic.screencast.start path: webm ) [ page ]
+          tee Mimic.evaluate ->
+            el = document.getElementById "heading"
+            el.textContent = "Frame 2"
+          Mimic.sleep 250
+          Mimic.screencast.stop
+          Mimic.screencast.record { path: mp4 }, pipe [
+            tee Mimic.evaluate ->
+              el = document.getElementById "heading"
+              el.textContent = "Frame 3"
+            Mimic.sleep 250
+          ]
+          Mimic.screencast.record { path: gif }, pipe [
+            tee Mimic.evaluate ->
+              el = document.getElementById "heading"
+              el.textContent = "Frame 4"
+            Mimic.sleep 250
+          ]
+          K.peek ->
+            for file in [ webm, mp4, gif ]
+              info = await FSP.stat file
+              assert info.size > 0
+            gifBytes = await FSP.readFile gif
+            gifHeader =
+              ( gifBytes.subarray 0, 6 )
+                .toString "ascii"
+            assert ( gifHeader in [ "GIF87a", "GIF89a" ])
+            mp4Bytes = await FSP.readFile mp4
+            mp4Header =
+              ( mp4Bytes.subarray 4, 8 )
+                .toString "ascii"
+            assert.equal "ftyp", mp4Header
+            await FSP.rm tmp, { recursive: true, force: true }
+        ]
+      ([ _browser, context ]) -> context.close()
     ]
 
   ]

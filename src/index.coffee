@@ -133,6 +133,31 @@ Mimic =
     image: ( options = {}) -> K.peek ( target ) -> _.screenshot.image target, options
     pdf: ( options = {}) -> K.peek ( page ) -> _.screenshot.pdf page, options
 
+  # Screencast (Peek / Scoped)
+  screencast:
+    start: ( options = {}) -> ( stack ) ->
+      page = _.screencast.resolvePage stack
+      await _.screencast.start page, options
+      stack
+    stop: ( stack ) ->
+      page = _.screencast.resolvePage stack
+      await _.screencast.stop page
+      stack
+    record: ( options, flow ) ->
+      if typeof options == "function"
+        flow = options
+        options = {}
+      options ?= {}
+      _.screencast.validateFlow flow
+      ( stack ) ->
+        page = _.screencast.resolvePage stack
+        await _.screencast.start page, options
+        try
+          await flow stack
+        finally
+          if _.screencast.isActive page
+            await _.screencast.stop page
+
   # Reporting
   report:
     console: ( message ) ->

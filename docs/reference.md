@@ -179,6 +179,21 @@ $screenshot.pdf: options \dashrightarrow \varnothing$
 
 Generates a PDF of the current page.
 
+#### screencast.start
+$screencast.start: options \dashrightarrow \varnothing$
+
+Starts a Chrome DevTools Protocol (`Page.startScreencast`) + `ffmpeg` screencast recording on the current page while keeping the `page` at the top of the stack. Infers `format` (`"webm"`, `"mp4"`, or `"gif"`) automatically from `options.path` when `options.format` is omitted, and transcodes `.mp4` outputs to universal H.264 (`yuv420p`, `+faststart`).
+
+#### screencast.stop
+$screencast.stop: \dashrightarrow \varnothing$
+
+Stops and flushes the active screencast recording on the current page.
+
+#### screencast.record
+$screencast.record: options, flow \to combinator$
+
+Returns a scoped combinator that starts a screencast on the current page, executes the nested `flow` combinator against the current stack, and stops and flushes the recording in a `finally` block.
+
 #### pause
 $pause: \dashrightarrow \varnothing$
 

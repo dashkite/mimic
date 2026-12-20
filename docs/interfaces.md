@@ -38,6 +38,7 @@ Public combinators and their underlying `@dashkite/generic` dispatchers MUST val
 - **Inspection, Diagnostics, and Terminal Reporting (`Mimic.*`)**:
   - [`visible`](reference.md#visible), [`accessibility`](reference.md#accessibility), [`content`](reference.md#content), and [`text`](reference.md#text): Filters visible element handles and pushes accessibility snapshots, full page HTML markup, or element `textContent` arrays onto the stack.
   - [`screenshot.image`](reference.md#screenshotimage) and [`screenshot.pdf`](reference.md#screenshotpdf): Captures PNG/JPEG screenshots (from a `Page` or `ElementHandle`) and PDF documents (from a `Page`).
+  - [`screencast.start`](reference.md#screencaststart), [`screencast.stop`](reference.md#screencaststop), and [`screencast.record`](reference.md#screencastrecord): Records headless browser screencasts (`webm`, `mp4`, or `gif`) on the active `Page` via Puppeteer `ScreenRecorder` and `ffmpeg`.
   - [`report.console`](reference.md#reportconsole) and [`report.error`](reference.md#reporterror): Formats browser console messages (including `%c` CSS color directives) and page errors for color-coded terminal output.
 
 ## Internal Interfaces
@@ -52,7 +53,7 @@ Internal helpers share domain predicates and MUST NOT layer redundant defensive 
   - `isPage`: Predicate checking Puppeteer `Page` instances via `@dashkite/joy/type` `isKind`.
   - `isTarget`: Composite predicate matching either Puppeteer `Page` or `JSHandle` instances for polymorphic synchronization and query operations.
 - **Metal Puppeteer Execution Layer (`src/metal/index.coffee`, `src/metal/*.coffee`)**:
-  - Barrel module re-exporting `isPage` and `isTarget` alongside the underlying `@dashkite/generic` Puppeteer operations consumed by `src/index.coffee`: `accessibility`, `agent`, `attribute`, `back`, `blur`, `browser` (with `browser.with`), `clear`, `click`, `clock` (`clock.tick`), `close`, `content`, `cookies` (`cookies.get`, `cookies.set`), `dialog` (`dialog.accept`, `dialog.dismiss`), `drag`, `drop`, `emulate`, `evaluate`, `focus`, `forward`, `goto`, `hover`, `media`, `mock`, `press`, `reload`, `screenshot` (`screenshot.image`, `screenshot.pdf`), `scroll`, `select`, `shadow`, `storage` (`storage.clear`), `submit`, `text`, `type`, `upload`, `viewport`, `visible`, `wait`, `waitFor`, and `waitForShadow`.
+  - Barrel module re-exporting `isPage` and `isTarget` alongside the underlying `@dashkite/generic` Puppeteer operations consumed by `src/index.coffee`: `accessibility`, `agent`, `attribute`, `back`, `blur`, `browser` (with `browser.with`), `clear`, `click`, `clock` (`clock.tick`), `close`, `content`, `cookies` (`cookies.get`, `cookies.set`), `dialog` (`dialog.accept`, `dialog.dismiss`), `drag`, `drop`, `emulate`, `evaluate`, `focus`, `forward`, `goto`, `hover`, `media`, `mock`, `press`, `reload`, `screencast` (`screencast.start`, `screencast.stop`, `screencast.isActive`, `screencast.validateFlow`), `screenshot` (`screenshot.image`, `screenshot.pdf`), `scroll`, `select`, `shadow`, `storage` (`storage.clear`), `submit`, `text`, `type`, `upload`, `viewport`, `visible`, `wait`, `waitFor`, and `waitForShadow`.
 
 ## Boundary Evolution
 
